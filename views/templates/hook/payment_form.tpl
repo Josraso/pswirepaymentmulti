@@ -14,12 +14,14 @@
       <div class="pwm-account">
         {if $pwm_accounts|count > 1}
           <input type="radio" class="pwm-radio" name="selected_bank_account" id="pwm_bank_{$account.id}" value="{$account.id}"{if $smarty.foreach.pwm.first} checked="checked"{/if}>
+          <span class="pwm-frame"></span>
         {else}
           <input type="hidden" name="selected_bank_account" value="{$account.id}">
         {/if}
         <label class="pwm-head" for="pwm_bank_{$account.id}">
           {if $account.bank_logo}<img class="pwm-logo" src="{$account.bank_logo|escape:'html':'UTF-8' nofilter}" alt="">{/if}
           <strong>{$account.bank_name|escape:'html':'UTF-8' nofilter}</strong>
+          {if $pwm_accounts|count > 1}<span class="pwm-chosen">{l s='Elegida' mod='pswirepaymentmulti'}</span>{/if}
         </label>
         <div class="{if $pwm_accounts|count > 1}pwm-details{else}pwm-details pwm-details-single{/if}">
           <p>{l s='Titular' mod='pswirepaymentmulti'}: {$account.owner|escape:'html':'UTF-8' nofilter}</p>

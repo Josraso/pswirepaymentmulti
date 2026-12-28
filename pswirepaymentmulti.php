@@ -34,7 +34,7 @@ class Pswirepaymentmulti extends PaymentModule
     {
         $this->name = 'pswirepaymentmulti';
         $this->tab = 'payments_gateways';
-        $this->version = '3.1.0';
+        $this->version = '3.1.1';
         $this->author = 'josra';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '1.7.6.0', 'max' => _PS_VERSION_];
@@ -217,13 +217,13 @@ class Pswirepaymentmulti extends PaymentModule
         $this->context->controller->registerStylesheet(
             'module-pswirepaymentmulti',
             'modules/' . $this->name . '/views/css/front.css',
-            ['media' => 'all', 'priority' => 150]
+            ['media' => 'all', 'priority' => 150, 'version' => $this->version]
         );
         if (isset($this->context->controller->php_self) && $this->context->controller->php_self === 'order-confirmation') {
             $this->context->controller->registerJavascript(
                 'module-pswirepaymentmulti',
                 'modules/' . $this->name . '/views/js/front.js',
-                ['position' => 'bottom', 'priority' => 150]
+                ['position' => 'bottom', 'priority' => 150, 'version' => $this->version]
             );
         }
     }

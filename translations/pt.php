@@ -11,6 +11,7 @@ $_MODULE['<{pswirepaymentmulti}prestashop>pswirepaymentmulti_a8e31eae939f562beb9
 $_MODULE['<{pswirepaymentmulti}prestashop>validation_068d1a5ec937278c0c187a365428f881'] = 'A transferência bancária não está disponível para esta encomenda. Escolha outro método de pagamento.';
 $_MODULE['<{pswirepaymentmulti}prestashop>validation_f11c9cbebd5b18849af6040a4a0781c4'] = 'A conta bancária escolhida já não está disponível. Escolha outra, por favor.';
 $_MODULE['<{pswirepaymentmulti}prestashop>payment_form_af55da488a35505ae15b0f9438f0cf30'] = 'Escolha a conta para a qual vai fazer a transferência:';
+$_MODULE['<{pswirepaymentmulti}prestashop>payment_form_c1124492801b20029d85453588ec78f9'] = 'Escolhida';
 $_MODULE['<{pswirepaymentmulti}prestashop>payment_form_b2567fb25aec9b93ba26da6041cb6465'] = 'Titular';
 $_MODULE['<{pswirepaymentmulti}prestashop>payment_form_2bb856a4cc9da0de50c36bab6871fe70'] = 'Valor da transferência';
 $_MODULE['<{pswirepaymentmulti}prestashop>payment_form_6fcd3d4b9f4e4c66ce03b70e51ceeece'] = 'Ao confirmar a encomenda, damos-lhe a referência a indicar no descritivo. Também a enviaremos por e-mail.';

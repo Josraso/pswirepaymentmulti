@@ -11,6 +11,7 @@ $_MODULE['<{pswirepaymentmulti}prestashop>pswirepaymentmulti_a8e31eae939f562beb9
 $_MODULE['<{pswirepaymentmulti}prestashop>validation_068d1a5ec937278c0c187a365428f881'] = 'Il bonifico bancario non è disponibile per questo ordine. Scegli un altro metodo di pagamento.';
 $_MODULE['<{pswirepaymentmulti}prestashop>validation_f11c9cbebd5b18849af6040a4a0781c4'] = 'Il conto bancario scelto non è più disponibile. Scegline un altro.';
 $_MODULE['<{pswirepaymentmulti}prestashop>payment_form_af55da488a35505ae15b0f9438f0cf30'] = 'Scegli il conto su cui farai il bonifico:';
+$_MODULE['<{pswirepaymentmulti}prestashop>payment_form_c1124492801b20029d85453588ec78f9'] = 'Selezionato';
 $_MODULE['<{pswirepaymentmulti}prestashop>payment_form_b2567fb25aec9b93ba26da6041cb6465'] = 'Intestatario';
 $_MODULE['<{pswirepaymentmulti}prestashop>payment_form_2bb856a4cc9da0de50c36bab6871fe70'] = 'Importo del bonifico';
 $_MODULE['<{pswirepaymentmulti}prestashop>payment_form_6fcd3d4b9f4e4c66ce03b70e51ceeece'] = 'Alla conferma dell’ordine ti daremo il riferimento da indicare nella causale. Te lo invieremo anche via e-mail.';
