@@ -75,17 +75,5 @@ function upgrade_module_3_0_0($module)
     // Register new hooks
     $module->registerHook('displayHeader');
 
-    // Install admin tab
-    $tab = new Tab();
-    $tab->active = 1;
-    $tab->class_name = 'AdminBankAccounts';
-    $tab->name = [];
-    foreach (Language::getLanguages(true) as $lang) {
-        $tab->name[$lang['id_lang']] = 'Bank Accounts';
-    }
-    $tab->id_parent = (int) Tab::getIdFromClassName('AdminParentPayment');
-    $tab->module = $module->name;
-    $tab->add();
-
     return true;
 }
