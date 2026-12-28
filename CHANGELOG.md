@@ -1,5 +1,9 @@
 # Cambios
 
+## 3.1.1 — 2026-12-28
+
+- En el checkout se ve claramente qué banco está elegido: marca, borde y etiqueta «Elegida», también en temas que ocultan los botones de selección.
+
 ## 3.1.0 — 2026-12-28
 
 Arreglos

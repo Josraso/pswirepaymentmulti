@@ -11,6 +11,7 @@ $_MODULE['<{pswirepaymentmulti}prestashop>pswirepaymentmulti_a8e31eae939f562beb9
 $_MODULE['<{pswirepaymentmulti}prestashop>validation_068d1a5ec937278c0c187a365428f881'] = 'Bank transfer is not available for this order. Please choose another payment method.';
 $_MODULE['<{pswirepaymentmulti}prestashop>validation_f11c9cbebd5b18849af6040a4a0781c4'] = 'The bank account you chose is no longer available. Please choose another one.';
 $_MODULE['<{pswirepaymentmulti}prestashop>payment_form_af55da488a35505ae15b0f9438f0cf30'] = 'Choose the account you will transfer the money to:';
+$_MODULE['<{pswirepaymentmulti}prestashop>payment_form_c1124492801b20029d85453588ec78f9'] = 'Selected';
 $_MODULE['<{pswirepaymentmulti}prestashop>payment_form_b2567fb25aec9b93ba26da6041cb6465'] = 'Account holder';
 $_MODULE['<{pswirepaymentmulti}prestashop>payment_form_2bb856a4cc9da0de50c36bab6871fe70'] = 'Transfer amount';
 $_MODULE['<{pswirepaymentmulti}prestashop>payment_form_6fcd3d4b9f4e4c66ce03b70e51ceeece'] = 'Once you confirm the order, we will give you the reference to include with your transfer. We will also email it to you.';
