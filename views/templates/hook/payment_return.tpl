@@ -1,95 +1,51 @@
 {**
- * 2007-2025 PrestaShop and Contributors
+ * Datos para hacer la transferencia, en la confirmación del pedido.
  *
- * NOTICE OF LICENSE
- *
- * This source file is subject to the Academic Free License 3.0 (AFL-3.0)
- * that is bundled with this package in the file LICENSE.txt.
- * It is also available through the world-wide-web at this URL:
- * https://opensource.org/licenses/AFL-3.0
- * If you did not receive a copy of the license and are unable to
- * obtain it through the world-wide-web, please send an email
- * to license@prestashop.com so we can send you a copy immediately.
- *
- * @author    PrestaShop SA <contact@prestashop.com>
- * @copyright 2007-2025 PrestaShop SA and Contributors
- * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License 3.0 (AFL-3.0)
- * International Registered Trademark & Property of PrestaShop SA
+ * @author josra
  *}
+{capture name=pwm_copy}{l s='Copiar' mod='pswirepaymentmulti'}{/capture}
+{capture name=pwm_copied}{l s='Copiado' mod='pswirepaymentmulti'}{/capture}
+<div class="pwm-return">
+  <p>{l s='Para terminar, haz la transferencia con estos datos:' mod='pswirepaymentmulti'}</p>
 
-<section class="ps-wirepayment-multi-return">
-  <p>
-    Tu pedido en {$shop_name} está completo.<br/>
-    Por favor, envía una transferencia bancaria a la siguiente cuenta:
-  </p>
+  <div class="pwm-box">
+    {if $pwm_account.bank_logo}<img class="pwm-logo" src="{$pwm_account.bank_logo|escape:'html':'UTF-8' nofilter}" alt="">{/if}
+    <p class="pwm-bank">{$pwm_account.bank_name|escape:'html':'UTF-8' nofilter}</p>
 
-  {if $bankAccount}
-    <div class="bank-account-detail-box">
-      {if $bankAccount.bank_logo}
-        <div class="bank-logo">
-          <img src="{$bankAccount.bank_logo|escape:'htmlall':'UTF-8'}"
-               alt="{$bankAccount.bank_name|escape:'htmlall':'UTF-8'}"
-               onerror="this.style.display='none'">
-        </div>
+    <dl class="pwm-data">
+      <dt>{l s='Importe' mod='pswirepaymentmulti'}</dt>
+      <dd>{$pwm_total|escape:'html':'UTF-8' nofilter}
+        <button type="button" class="pwm-copy" data-pwm-copy="{$pwm_amount_raw|escape:'html':'UTF-8' nofilter}" data-pwm-copied="{$smarty.capture.pwm_copied|strip_tags nofilter}" aria-label="{$smarty.capture.pwm_copy nofilter}: {l s='Importe' mod='pswirepaymentmulti'}">{$smarty.capture.pwm_copy nofilter}</button>
+      </dd>
+      <dt>{l s='Concepto' mod='pswirepaymentmulti'}</dt>
+      <dd>{$pwm_reference|escape:'html':'UTF-8' nofilter}
+        <button type="button" class="pwm-copy" data-pwm-copy="{$pwm_reference|escape:'html':'UTF-8' nofilter}" data-pwm-copied="{$smarty.capture.pwm_copied|strip_tags nofilter}" aria-label="{$smarty.capture.pwm_copy nofilter}: {l s='Concepto' mod='pswirepaymentmulti'}">{$smarty.capture.pwm_copy nofilter}</button>
+      </dd>
+      <dt>{l s='Titular' mod='pswirepaymentmulti'}</dt>
+      <dd>{$pwm_account.owner|escape:'html':'UTF-8' nofilter}</dd>
+      {if $pwm_account.iban}
+        <dt>IBAN</dt>
+        <dd><span class="pwm-iban">{$pwm_account.iban|escape:'html':'UTF-8' nofilter}</span>
+          <button type="button" class="pwm-copy" data-pwm-copy="{$pwm_account.iban_raw|escape:'html':'UTF-8' nofilter}" data-pwm-copied="{$smarty.capture.pwm_copied|strip_tags nofilter}" aria-label="{$smarty.capture.pwm_copy nofilter}: IBAN">{$smarty.capture.pwm_copy nofilter}</button>
+        </dd>
       {/if}
-      <h3>{$bankAccount.bank_name|escape:'htmlall':'UTF-8'}</h3>
+      {if $pwm_account.bic}
+        <dt>BIC</dt>
+        <dd>{$pwm_account.bic|escape:'html':'UTF-8' nofilter}</dd>
+      {/if}
+      {if $pwm_account.details}
+        <dt>{l s='Datos de la cuenta' mod='pswirepaymentmulti'}</dt>
+        <dd>{$pwm_account.details nofilter}</dd>
+      {/if}
+      {if $pwm_account.address}
+        <dt>{l s='Dirección del banco' mod='pswirepaymentmulti'}</dt>
+        <dd>{$pwm_account.address nofilter}</dd>
+      {/if}
+    </dl>
+  </div>
 
-      <div class="bank-wire-details">
-        <p><strong>Importe:</strong> {$total}</p>
-        <p><strong>Titular de la cuenta:</strong> {$bankAccount.owner|escape:'htmlall':'UTF-8'}</p>
-        <p><strong>Detalles de la cuenta:</strong><br>{$bankAccount.details nofilter}</p>
-        <p><strong>Dirección del banco:</strong><br>{$bankAccount.address nofilter}</p>
-      </div>
-    </div>
-  {/if}
-
-  <p>
-    Por favor, especifica tu referencia de pedido {$reference} en la descripción de la transferencia.<br/>
-    También te hemos enviado esta información por correo electrónico.
-  </p>
-  <strong>Tu pedido se enviará tan pronto como recibamos el pago.</strong>
-  <p>
-    Si tienes preguntas, comentarios o inquietudes, por favor contacta con nuestro <a href='{$contact_url}'>equipo de atención al cliente</a>.
-  </p>
-</section>
-
-<style>
-  .ps-wirepayment-multi-return {
-    padding: 20px 0;
-  }
-
-  .bank-account-detail-box {
-    background: #f8f9fa;
-    padding: 20px;
-    border-radius: 8px;
-    border: 1px solid #dee2e6;
-    margin: 20px 0;
-  }
-
-  .bank-account-detail-box .bank-logo {
-    text-align: center;
-    margin-bottom: 15px;
-  }
-
-  .bank-account-detail-box .bank-logo img {
-    max-width: 150px;
-    max-height: 75px;
-    object-fit: contain;
-  }
-
-  .bank-account-detail-box h3 {
-    font-size: 1.3em;
-    margin-bottom: 15px;
-    color: #333;
-    text-align: center;
-  }
-
-  .bank-wire-details p {
-    margin-bottom: 10px;
-    line-height: 1.6;
-  }
-
-  .bank-wire-details strong {
-    color: #555;
-  }
-</style>
+  <p><strong>{l s='Pon la referencia del pedido en el concepto para que podamos localizar tu pago.' mod='pswirepaymentmulti'}</strong></p>
+  <p>{l s='También te hemos enviado estos datos por correo. Prepararemos el pedido en cuanto recibamos la transferencia.' mod='pswirepaymentmulti'}</p>
+  {if $pwm_custom_text}<p>{$pwm_custom_text|escape:'html':'UTF-8'|nl2br nofilter}</p>{/if}
+  <p><a href="{$pwm_contact_url|escape:'html':'UTF-8' nofilter}">{l s='Si tienes cualquier duda, escríbenos.' mod='pswirepaymentmulti'}</a></p>
+</div>

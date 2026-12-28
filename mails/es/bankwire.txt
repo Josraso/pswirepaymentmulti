@@ -12,7 +12,7 @@ IMPORTANTE: Por favor, incluye tu número de pedido {order_name} en el concepto 
 
 Procesaremos tu pedido tan pronto como recibamos el pago.
 
-Si tienes alguna pregunta, no dudes en contactarnos en {shop_url}contact
+Si tienes alguna pregunta, no dudes en contactarnos en {contact_url}
 
 Saludos cordiales,
 El equipo de {shop_name}

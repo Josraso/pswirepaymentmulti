@@ -12,7 +12,7 @@ IMPORTANT: Please include your order number {order_name} in the bank transfer re
 
 We will process your order as soon as we receive payment.
 
-If you have any questions, please contact us at {shop_url}contact
+If you have any questions, please contact us at {contact_url}
 
 Best regards,
 The {shop_name} team

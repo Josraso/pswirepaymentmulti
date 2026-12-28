@@ -1,30 +1,26 @@
 <?php
 /**
- * 2007-2025 PrestaShop and Contributors
+ * Tablas del módulo. Se puede ejecutar tantas veces como haga falta: crea lo que
+ * falte (instalación, actualización y autorreparación tras subir por FTP).
  *
- * NOTICE OF LICENSE
- *
- * This source file is subject to the Academic Free License 3.0 (AFL-3.0)
- * that is bundled with this package in the file LICENSE.txt.
- * It is also available through the world-wide-web at this URL:
- * https://opensource.org/licenses/AFL-3.0
- * If you did not receive a copy of the license and are unable to
- * obtain it through the world-wide-web, please send an email
- * to license@prestashop.com so we can send you a copy immediately.
- *
- * @author    PrestaShop SA <contact@prestashop.com>
- * @copyright 2007-2025 PrestaShop SA and Contributors
- * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License 3.0 (AFL-3.0)
- * International Registered Trademark & Property of PrestaShop SA
+ * @author josra
  */
 
-$sql = [];
+if (!defined('_PS_VERSION_')) {
+    exit;
+}
 
-$sql[] = 'CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . 'wirepayment_multi_accounts` (
+$db = Db::getInstance();
+$accounts = _DB_PREFIX_ . 'wirepayment_multi_accounts';
+$orders = _DB_PREFIX_ . 'wirepayment_multi_orders';
+
+if (!$db->execute('CREATE TABLE IF NOT EXISTS `' . $accounts . '` (
     `id_bank_account` int(11) NOT NULL AUTO_INCREMENT,
     `bank_name` varchar(255) NOT NULL,
     `bank_logo` varchar(255) DEFAULT NULL,
     `owner` varchar(255) NOT NULL,
+    `iban` varchar(34) DEFAULT NULL,
+    `bic` varchar(11) DEFAULT NULL,
     `details` text NOT NULL,
     `address` text NOT NULL,
     `active` tinyint(1) NOT NULL DEFAULT 1,
@@ -34,10 +30,40 @@ $sql[] = 'CREATE TABLE IF NOT EXISTS `' . _DB_PREFIX_ . 'wirepayment_multi_accou
     PRIMARY KEY (`id_bank_account`),
     KEY `active` (`active`),
     KEY `position` (`position`)
-) ENGINE=' . _MYSQL_ENGINE_ . ' DEFAULT CHARSET=utf8;';
+) ENGINE=' . _MYSQL_ENGINE_ . ' DEFAULT CHARSET=utf8')) {
+    return false;
+}
 
-foreach ($sql as $query) {
-    if (Db::getInstance()->execute($query) == false) {
+// Columnas nuevas en la 3.1.0
+foreach (['iban' => 'varchar(34) DEFAULT NULL AFTER `owner`', 'bic' => 'varchar(11) DEFAULT NULL AFTER `iban`'] as $column => $type) {
+    if (!$db->executeS('SHOW COLUMNS FROM `' . $accounts . '` LIKE \'' . $column . '\'')
+        && !$db->execute('ALTER TABLE `' . $accounts . '` ADD COLUMN `' . $column . '` ' . $type)) {
         return false;
     }
 }
+
+if (!$db->execute('CREATE TABLE IF NOT EXISTS `' . $orders . '` (
+    `id_cart` int(11) unsigned NOT NULL,
+    `id_bank_account` int(11) NOT NULL,
+    `bank_name` varchar(255) NOT NULL,
+    `bank_logo` varchar(255) DEFAULT NULL,
+    `owner` varchar(255) NOT NULL,
+    `iban` varchar(34) DEFAULT NULL,
+    `bic` varchar(11) DEFAULT NULL,
+    `details` text NOT NULL,
+    `address` text NOT NULL,
+    `date_add` datetime NOT NULL,
+    PRIMARY KEY (`id_cart`),
+    KEY `id_bank_account` (`id_bank_account`)
+) ENGINE=' . _MYSQL_ENGINE_ . ' DEFAULT CHARSET=utf8')) {
+    return false;
+}
+
+// Pedidos anteriores a la 3.1.0: la cuenta estaba en un mensaje privado «BANK_ID:n»
+return (bool) $db->execute('INSERT IGNORE INTO `' . $orders . '`
+    (`id_cart`, `id_bank_account`, `bank_name`, `bank_logo`, `owner`, `iban`, `bic`, `details`, `address`, `date_add`)
+    SELECT o.`id_cart`, a.`id_bank_account`, a.`bank_name`, a.`bank_logo`, a.`owner`, a.`iban`, a.`bic`, a.`details`, a.`address`, m.`date_add`
+    FROM `' . _DB_PREFIX_ . 'message` m
+    INNER JOIN `' . _DB_PREFIX_ . 'orders` o ON o.`id_order` = m.`id_order`
+    INNER JOIN `' . $accounts . '` a ON a.`id_bank_account` = CAST(SUBSTRING(m.`message`, 9) AS UNSIGNED)
+    WHERE m.`message` LIKE \'BANK_ID:%\'');
